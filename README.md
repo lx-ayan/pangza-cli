@@ -22,8 +22,8 @@ pangza init my-app --modules=orm,auth,redis --db=mysql
 
 勾选 `orm` / `redis` 时会写入 `EnableOrm()` / `EnableRedis()`。
 
-`init` 时会请求 npm 查询 `@pangza/core` 最新版本，写入 `package.json` 为 `^x.y.z`（离线则回退内置版本）。  
-强制指定版本：`PANGZA_VERSION=1.1.5 pangza init my-app`。
+`init` 时写入 `@pangza/*@^1.2.0`（会查 npm latest；若低于 1.2.0 或离线则钉死 1.2.0）。  
+强制指定版本：`PANGZA_VERSION=1.2.0 pangza init my-app`。
 
 初始化还会生成：
 - `application.yaml`：默认 `server.port: 5270`
